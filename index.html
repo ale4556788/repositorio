@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papelería Garabato — Todo para crear, estudiar y trabajar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F3;
+    --paper-2:#F1ECE0;
+    --line:#DED6C2;
+    --ink:#24313D;
+    --ink-soft:#5B6B76;
+    --coral:#FF6F59;
+    --coral-dark:#E1543F;
+    --green:#3E7C59;
+    --green-dark:#2E5C43;
+    --yellow:#F2B705;
+    --white:#FFFFFF;
+    --radius:16px;
+    --shadow: 0 10px 30px rgba(36,49,61,0.08);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Baloo 2', sans-serif;
+    line-height:1.15;
+    color:var(--ink);
+  }
+
+  .hand{ font-family:'Kalam', cursive; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  img,svg{ display:block; max-width:100%; }
+
+  .container{
+    width:100%;
+    max-width:1140px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  .doodle{ color: var(--ink); }
+  .doodle.coral{ color: var(--coral); }
+  .doodle.green{ color: var(--green); }
+  .doodle.yellow{ color: var(--yellow); }
+
+  /* ---------- Notebook paper texture ---------- */
+  .paper-lines{
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 27px,
+      var(--line) 28px
+    );
+  }
+
+  /* ---------- Spiral divider ---------- */
+  .spiral{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    padding: 10px 0;
+    background: var(--paper);
+  }
+  .spiral span{
+    width:16px; height:16px;
+    border-radius:50%;
+    border:3px solid var(--line);
+    background:var(--paper);
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(250,248,243,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Baloo 2';
+    font-weight:800;
+    font-size:1.35rem;
+    color:var(--ink);
+  }
+  .logo svg{ width:34px; height:34px; color:var(--coral); }
+  .nav-links{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    font-weight:600;
+    font-size:0.98rem;
+  }
+  .nav-links a{
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-2px;
+    width:0%; height:3px;
+    background:var(--coral);
+    border-radius:2px;
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 22px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.95rem;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn-primary{
+    background:var(--coral);
+    color:var(--white);
+    box-shadow: 0 6px 0 var(--coral-dark);
+  }
+  .btn-primary:hover{ box-shadow: 0 8px 0 var(--coral-dark); }
+  .btn-primary:active{ transform: translateY(2px); box-shadow: 0 3px 0 var(--coral-dark); }
+  .btn-outline{
+    background:transparent;
+    border-color:var(--ink);
+    color:var(--ink);
+  }
+  .btn-outline:hover{ background:var(--ink); color:var(--paper); }
+
+  .hamburger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .hamburger span{
+    width:26px; height:3px;
+    background:var(--ink);
+    border-radius:2px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:150px 0 90px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:50px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--yellow);
+    color:var(--ink);
+    padding:6px 14px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.82rem;
+    margin-bottom:20px;
+    transform:rotate(-2deg);
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    font-weight:800;
+    margin-bottom:22px;
+  }
+  .hero h1 .underline{
+    position:relative;
+    color:var(--coral);
+    white-space:nowrap;
+  }
+  .hero p.lead{
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .hero-art{
+    position:relative;
+    height:420px;
+  }
+  .hero-art .notebook-card{
+    position:absolute;
+    top:10%;
+    left:10%;
+    width:280px;
+    background:var(--white);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px 24px;
+    transform:rotate(-4deg);
+  }
+  .hero-art .notebook-card .lines{
+    margin-top:14px;
+  }
+  .hero-art .notebook-card .lines div{
+    height:2px;
+    background:var(--line);
+    margin-bottom:14px;
+    border-radius:2px;
+  }
+  .hero-art .float-icon{
+    position:absolute;
+    background:var(--white);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    padding:14px;
+  }
+  .fi-1{ top:0; right:8%; width:64px; animation: float 5s ease-in-out infinite; }
+  .fi-2{ bottom:6%; left:0; width:64px; animation: float 4.5s ease-in-out infinite .4s; }
+  .fi-3{ bottom:14%; right:4%; width:60px; animation: float 6s ease-in-out infinite .8s; }
+  @keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-14px); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fi-1,.fi-2,.fi-3{ animation:none; }
+  }
+
+  /* ---------- Section basics ---------- */
+  section{ padding:90px 0; }
+  .section-head{
+    max-width:600px;
+    margin-bottom:50px;
+  }
+  .section-head .eyebrow{ background:var(--paper-2); border:2px solid var(--line); }
+  .section-head h2{
+    font-size:clamp(1.9rem, 3.4vw, 2.6rem);
+    margin-top:14px;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    margin-top:14px;
+    font-size:1.05rem;
+  }
+
+  /* ---------- Categorías ---------- */
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+  }
+  .cat-card{
+    background:var(--white);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 24px;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .cat-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--coral);
+    box-shadow:var(--shadow);
+  }
+  .cat-card .icon-wrap{
+    width:60px; height:60px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--paper-2);
+    border-radius:14px;
+    margin-bottom:18px;
+  }
+  .cat-card .icon-wrap svg{ width:34px; height:34px; }
+  .cat-card h3{ font-size:1.2rem; margin-bottom:8px; }
+  .cat-card p{ color:var(--ink-soft); font-size:0.94rem; }
+  .cat-card .tag{
+    display:inline-block;
+    margin-top:14px;
+    font-size:0.8rem;
+    font-weight:700;
+    color:var(--coral);
+  }
+
+  /* ---------- Por qué elegirnos ---------- */
+  .why{ background:var(--ink); color:var(--paper); position:relative; }
+  .why .section-head p{ color:#B9C4CC; }
+  .why .section-head .eyebrow{ background:var(--yellow); color:var(--ink); border:none; }
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+  }
+  .why-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius);
+    padding:26px 22px;
+  }
+  .why-card .num{
+    font-family:'Kalam';
+    font-size:1.6rem;
+    color:var(--coral);
+    margin-bottom:10px;
+  }
+  .why-card h3{ color:var(--paper); font-size:1.08rem; margin-bottom:8px; }
+  .why-card p{ color:#B9C4CC; font-size:0.92rem; }
+
+  /* ---------- Cómo comprar ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    counter-reset: step;
+  }
+  .step{
+    position:relative;
+    padding:34px 24px 24px;
+    background:var(--white);
+    border-radius:var(--radius);
+    border:2px dashed var(--line);
+  }
+  .step .step-num{
+    position:absolute;
+    top:-22px; left:24px;
+    width:44px; height:44px;
+    border-radius:50%;
+    background:var(--green);
+    color:var(--white);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2'; font-weight:700; font-size:1.1rem;
+    box-shadow:0 6px 0 var(--green-dark);
+  }
+  .step h3{ margin:14px 0 8px; font-size:1.1rem; }
+  .step p{ color:var(--ink-soft); font-size:0.94rem; }
+
+  /* ---------- Horario y ubicación ---------- */
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .hours-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    border:2px solid var(--line);
+    padding:32px;
+  }
+  .hours-card h3{ margin-bottom:18px; font-size:1.25rem; }
+  .hours-row{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:0.96rem;
+  }
+  .hours-row:last-child{ border-bottom:none; }
+  .hours-row span:first-child{ font-weight:600; }
+  .hours-row span:last-child{ color:var(--ink-soft); }
+
+  .map-card{
+    background:var(--green);
+    border-radius:var(--radius);
+    padding:32px;
+    color:var(--white);
+    min-height:280px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+  }
+  .map-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(rgba(255,255,255,0.12) 1.5px, transparent 1.5px);
+    background-size:18px 18px;
+  }
+  .map-card *{ position:relative; z-index:1; }
+  .map-card h3{ color:var(--white); font-size:1.25rem; margin-bottom:10px; }
+  .map-card p{ color:rgba(255,255,255,0.85); margin-bottom:6px; }
+  .pin{ width:46px; height:46px; margin-bottom:10px; }
+
+  /* ---------- Contacto ---------- */
+  .contact{
+    background:var(--coral);
+    border-radius:28px;
+    margin:0 24px;
+    padding:60px 40px;
+    color:var(--white);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact::before,.contact::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+  }
+  .contact::before{ width:220px; height:220px; top:-90px; left:-60px; }
+  .contact::after{ width:160px; height:160px; bottom:-70px; right:-40px; }
+  .contact h2{ color:var(--white); font-size:clamp(1.8rem,3.4vw,2.5rem); margin-bottom:14px; position:relative; z-index:1;}
+  .contact p{ color:rgba(255,255,255,0.9); max-width:520px; margin:0 auto 30px; position:relative; z-index:1;}
+  .contact .btn-primary{
+    background:var(--white);
+    color:var(--coral-dark);
+    box-shadow:0 6px 0 rgba(0,0,0,0.15);
+  }
+  .contact-details{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:34px;
+    flex-wrap:wrap;
+    position:relative; z-index:1;
+  }
+  .contact-details div{ font-size:0.95rem; }
+  .contact-details strong{ display:block; font-family:'Baloo 2'; margin-bottom:4px; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:40px 0;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:0.88rem;
+  }
+  footer .foot-logo{
+    font-family:'Baloo 2';
+    font-weight:800;
+    color:var(--ink);
+    font-size:1.1rem;
+    margin-bottom:8px;
+  }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .float-wa{
+    position:fixed;
+    bottom:22px; right:22px;
+    width:58px; height:58px;
+    background:var(--green);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    z-index:99;
+    transition:transform .2s ease;
+  }
+  .float-wa:hover{ transform:scale(1.08); }
+  .float-wa svg{ width:28px; height:28px; color:var(--white); }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- Focus states ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--yellow);
+    outline-offset:3px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    .cat-grid{ grid-template-columns:repeat(2,1fr); }
+    .why-grid{ grid-template-columns:repeat(2,1fr); }
+    .steps{ grid-template-columns:1fr; }
+    .info-grid{ grid-template-columns:1fr; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-art{ height:340px; margin-top:20px; }
+  }
+  @media (max-width: 720px){
+    .nav-links{
+      position:absolute;
+      top:100%; left:0; right:0;
+      background:var(--paper);
+      flex-direction:column;
+      padding:20px 24px;
+      border-bottom:1px solid var(--line);
+      display:none;
+      gap:16px;
+    }
+    .nav-links.open{ display:flex; }
+    .hamburger{ display:flex; }
+    .nav .btn-primary{ display:none; }
+    .cat-grid{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr; }
+    .contact{ margin:0 12px; padding:44px 22px; }
+    .contact-details{ gap:22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav container">
+    <a href="#inicio" class="logo">
+      <svg viewBox="0 0 60 70" class="doodle coral"><rect x="10" y="6" width="44" height="58" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="4" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="4" cy="30" r="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="4" cy="44" r="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="4" cy="58" r="3" fill="none" stroke="currentColor" stroke-width="3"/><line x1="18" y1="22" x2="46" y2="22" stroke="currentColor" stroke-width="3"/><line x1="18" y1="34" x2="46" y2="34" stroke="currentColor" stroke-width="3"/><line x1="18" y1="46" x2="40" y2="46" stroke="currentColor" stroke-width="3"/></svg>
+      Papelería Garabato
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#categorias">Productos</a></li>
+      <li><a href="#comprar">Cómo comprar</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://wa.me/50370000000" class="btn btn-primary" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor"><path d="M16 4a12 12 0 0 0 -10.3 18.1L4 28l6.1-1.6A12 12 0 1 0 16 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 10.8c.4-.9 1-1 1.4-1s.7 0 .9.5c.3.6.9 2.1 1 2.3.1.2.2.5 0 .8-.2.3-.3.4-.5.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.5-.3.8-.2.3.1 2.1 1 2.5 1.2.4.2.6.3.7.5.1.2.1 1.2-.3 2.3-.4 1.1-2.3 2.1-3.2 2.1-.9.1-1.6.1-4.5-1.1-3.6-1.5-6-5.1-6.2-5.4-.2-.3-1.5-2-1.5-3.7 0-1.8 1-2.6 1.3-2.9z"/></svg>
+      Pedir por WhatsApp
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow hand">✎ desde 2010 en el barrio</span>
+      <h1>Todo lo que <span class="underline">imaginas</span> empieza en un papel.</h1>
+      <p class="lead">Útiles escolares, oficina, arte y servicios de impresión — todo bajo un mismo techo, con la atención de siempre.</p>
+      <div class="hero-actions">
+        <a href="#categorias" class="btn btn-primary">Ver productos</a>
+        <a href="#ubicacion" class="btn btn-outline">Cómo llegar</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="notebook-card">
+        <div class="hand" style="font-size:1.1rem;color:var(--ink-soft)">lista de compras</div>
+        <div class="lines">
+          <div style="width:80%"></div>
+          <div style="width:60%"></div>
+          <div style="width:70%"></div>
+          <div style="width:45%"></div>
+        </div>
+      </div>
+      <div class="float-icon fi-1">
+        <svg viewBox="0 0 100 40" width="48" class="doodle coral"><rect x="4" y="8" width="92" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><line x1="20" y1="8" x2="20" y2="18" stroke="currentColor" stroke-width="3"/><line x1="36" y1="8" x2="36" y2="18" stroke="currentColor" stroke-width="3"/><line x1="52" y1="8" x2="52" y2="18" stroke="currentColor" stroke-width="3"/><line x1="68" y1="8" x2="68" y2="18" stroke="currentColor" stroke-width="3"/><line x1="84" y1="8" x2="84" y2="18" stroke="currentColor" stroke-width="3"/></svg>
+      </div>
+      <div class="float-icon fi-2">
+        <svg viewBox="0 0 60 60" width="40" class="doodle green"><circle cx="14" cy="46" r="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="3"/><line x1="20" y1="20" x2="52" y2="52" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="40" x2="52" y2="8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="float-icon fi-3">
+        <svg viewBox="0 0 40 70" width="34" class="doodle yellow"><path d="M12 14 L12 50 L20 62 L28 50 L28 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="4" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spiral"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<section id="categorias">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow hand">nuestro catálogo</span>
+      <h2>Cuatro rincones, un solo lugar</h2>
+      <p>Desde el cuaderno para la escuela hasta el empastado de la tesis: aquí encuentras lo que necesitas sin correr de tienda en tienda.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card reveal">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 60 70" class="doodle coral"><rect x="10" y="6" width="44" height="58" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="4" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="4" cy="30" r="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="4" cy="44" r="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="4" cy="58" r="3" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="18" y1="22" x2="46" y2="22" stroke="currentColor" stroke-width="2.5"/><line x1="18" y1="34" x2="46" y2="34" stroke="currentColor" stroke-width="2.5"/><line x1="18" y1="46" x2="40" y2="46" stroke="currentColor" stroke-width="2.5"/></svg>
+        </div>
+        <h3>Escolar</h3>
+        <p>Cuadernos, lápices, mochilas, colores y todo lo que pide la lista del cole.</p>
+        <span class="tag">Ver más →</span>
+      </div>
+      <div class="cat-card reveal">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 70 60" class="doodle green"><rect x="8" y="18" width="54" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M24 18 V10 a4 4 0 0 1 4 -4 h14 a4 4 0 0 1 4 4 v8" fill="none" stroke="currentColor" stroke-width="3.5"/><line x1="8" y1="34" x2="62" y2="34" stroke="currentColor" stroke-width="3.5"/></svg>
+        </div>
+        <h3>Oficina</h3>
+        <p>Papel, tóner, carpetas, organizadores y todo lo que mantiene tu escritorio en orden.</p>
+        <span class="tag">Ver más →</span>
+      </div>
+      <div class="cat-card reveal">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 40 70" class="doodle yellow"><rect x="10" y="4" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M12 18 L12 50 L20 62 L28 50 L28 18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Arte y manualidades</h3>
+        <p>Pinturas, pinceles, foamy, silicón y materiales para esos proyectos que se te ocurren de repente.</p>
+        <span class="tag">Ver más →</span>
+      </div>
+      <div class="cat-card reveal">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 70 60" class="doodle coral"><rect x="10" y="18" width="50" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="20" y="6" width="30" height="14" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="20" y="42" width="30" height="14" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>
+        </div>
+        <h3>Servicios de impresión</h3>
+        <p>Fotocopias, impresiones a color, empastados, anillados y plastificado mientras esperas.</p>
+        <span class="tag">Ver más →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow hand">por qué la gente vuelve</span>
+      <h2>No es solo una papelería de paso</h2>
+      <p>Llevamos años surtiendo mochilas y escritorios del barrio. Esto es lo que nos distingue.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="num hand">✓</div>
+        <h3>Todo en un solo lugar</h3>
+        <p>Ahorra viajes: de la goma de borrar al empastado, todo está aquí.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="num hand">✓</div>
+        <h3>Precios claros</h3>
+        <p>Sin sorpresas en la caja. Preguntá el precio y te lo decimos, tal cual.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="num hand">✓</div>
+        <h3>Encargos personalizados</h3>
+        <p>¿Buscas algo específico? Lo conseguimos y te avisamos cuando llega.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="num hand">✓</div>
+        <h3>Atención rápida</h3>
+        <p>Fotocopias e impresiones listas mientras haces el resto de tus compras.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comprar">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow hand">pedidos por WhatsApp</span>
+      <h2>Comprar es así de sencillo</h2>
+      <p>Si no puedes venir, también te atendemos por WhatsApp en tres pasos.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Elige lo que necesitas</h3>
+        <p>Revisa las categorías o mándanos tu lista de útiles tal cual la tienes.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Escríbenos por WhatsApp</h3>
+        <p>Te confirmamos precios y disponibilidad en minutos, sin filas ni esperas.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Recoge o recibe</h3>
+        <p>Pasa a recogerlo cuando quieras o coordinamos entrega en la zona.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow hand">horario y ubicación</span>
+      <h2>Te esperamos</h2>
+    </div>
+    <div class="info-grid">
+      <div class="hours-card reveal">
+        <h3>Horario de atención</h3>
+        <div class="hours-row"><span>Lunes a viernes</span><span>7:30 am – 6:30 pm</span></div>
+        <div class="hours-row"><span>Sábados</span><span>8:00 am – 5:00 pm</span></div>
+        <div class="hours-row"><span>Domingos</span><span>9:00 am – 1:00 pm</span></div>
+        <div class="hours-row"><span>Temporada escolar</span><span>Horario extendido</span></div>
+      </div>
+      <div class="map-card reveal">
+        <div>
+          <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-7.2-7-12a7 7 0 0 1 14 0c0 4.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <h3>Papelería Garabato</h3>
+          <p>Calle Principal, frente a la plaza central</p>
+          <p>Ciudad, El Salvador</p>
+        </div>
+        <p class="hand" style="font-size:1.05rem;margin-top:20px;">reemplaza esta tarjeta con tu mapa o dirección real ✎</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="container">
+    <div class="contact reveal">
+      <h2>¿Hacemos tu pedido?</h2>
+      <p>Escríbenos por WhatsApp y te respondemos al toque. También puedes llamarnos o pasar directo a la tienda.</p>
+      <a href="https://wa.me/50370000000" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor"><path d="M16 4a12 12 0 0 0 -10.3 18.1L4 28l6.1-1.6A12 12 0 1 0 16 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 10.8c.4-.9 1-1 1.4-1s.7 0 .9.5c.3.6.9 2.1 1 2.3.1.2.2.5 0 .8-.2.3-.3.4-.5.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.5-.3.8-.2.3.1 2.1 1 2.5 1.2.4.2.6.3.7.5.1.2.1 1.2-.3 2.3-.4 1.1-2.3 2.1-3.2 2.1-.9.1-1.6.1-4.5-1.1-3.6-1.5-6-5.1-6.2-5.4-.2-.3-1.5-2-1.5-3.7 0-1.8 1-2.6 1.3-2.9z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <div class="contact-details">
+        <div><strong>Teléfono</strong>+503 7000-0000</div>
+        <div><strong>Correo</strong>hola@papeleriagarabato.com</div>
+        <div><strong>Redes</strong>@papeleriagarabato</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Papelería Garabato</div>
+  <p>© 2026 Papelería Garabato · Hecho con cariño para el barrio</p>
+</footer>
+
+<a href="https://wa.me/50370000000" class="float-wa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 4a12 12 0 0 0 -10.3 18.1L4 28l6.1-1.6A12 12 0 1 0 16 4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 10.8c.4-.9 1-1 1.4-1s.7 0 .9.5c.3.6.9 2.1 1 2.3.1.2.2.5 0 .8-.2.3-.3.4-.5.7-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.6 1.7 3 1.9.4.2.6.1.8-.1.2-.2.9-1 1.1-1.4.2-.4.5-.3.8-.2.3.1 2.1 1 2.5 1.2.4.2.6.3.7.5.1.2.1 1.2-.3 2.3-.4 1.1-2.3 2.1-3.2 2.1-.9.1-1.6.1-4.5-1.1-3.6-1.5-6-5.1-6.2-5.4-.2-.3-1.5-2-1.5-3.7 0-1.8 1-2.6 1.3-2.9z"/></svg>
+</a>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
